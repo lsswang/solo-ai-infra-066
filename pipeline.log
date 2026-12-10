@@ -1,0 +1,86 @@
+################################################################
+# 1/4 clean build of the native machine-code extension
+################################################################
+rm -f yardnet/libyardcore.so native/yard_core.o
+cc -O3 -std=c11 -Wall -Wextra -Wno-unused-parameter -fPIC -shared -o yardnet/libyardcore.so native/yard_core.c
+################################################################
+# 2/4 pytest (semantics, strides, big-int, dispatch, archive)
+################################################################
+...........                                                              [100%]
+11 passed in 0.13s
+################################################################
+# 3/4 three-sided acceptance (zero deviation + desk + gates)
+################################################################
+YARDNET 三边齐考 acceptance harness
+native core: 1.0.0-native | python 3.11.2 | aarch64
+  · dataset built in 0.069s
+
+=== Side1b 大整数路权 / 窄位回绕回归 ===
+  · big-int chain: true sum=60,000,000,000,000 (int64 native exact); simulated int32 wrap=-693,125,120 (negative, the old defect)
+
+=== Side1a 八轮封锁 x 1600 主备计算 零偏差矩阵 ===
+  · round 1/8 (batch=184): 200 pairs matched oracle on both layouts
+  · round 2/8 (batch=200): 200 pairs matched oracle on both layouts
+  · round 3/8 (batch=214): 200 pairs matched oracle on both layouts
+  · round 4/8 (batch=252): 200 pairs matched oracle on both layouts
+  · round 5/8 (batch=255): 200 pairs matched oracle on both layouts
+  · round 6/8 (batch=291): 200 pairs matched oracle on both layouts
+  · round 7/8 (batch=314): 200 pairs matched oracle on both layouts
+  · round 8/8 (batch=335): 200 pairs matched oracle on both layouts
+
+=== Side1c 造型场景：等代破并 / 首边禁行 / 封锁解封 ===
+  · cut schedule: gate blocked rounds 4-6 (idx 3-5), released round 7 (idx 6) — matches 8-round plan
+
+=== Side2 机车调车签发台：五类落单 + 旧令只读 ===
+
+=== Side3 热测：五趟中位数 / 双布局 / 十倍速 / 120MB ===
+==============================================================================
+YARDNET HOT BENCHMARK  N=1600 trains x2 legs, 8 rounds, ds=22000 nodes / 74600 edges, single thread
+==============================================================================
+native core: 1.0.0-native
+script baseline median: 25.600 s (solve 25.600, refresh 0.0003)
+------------------------------------------------------------------------------
+[CONTIGUOUS DENSE] median 1.980 s (min 1.966, max 2.027)
+    split medians: refresh     0.9 ms | path compute  1.940 s | dispatch/落单    38.6 ms
+    5 pass totals: [1.978, 2.027, 1.98, 2.008, 1.966]
+    vs script speedup = 12.93x (need >= 10x)  <= 2.5s: True  >=10x: True
+------------------------------------------------------------------------------
+[STRIDED REVERSE VIEW] median 1.987 s (min 1.958, max 1.999)
+    split medians: refresh     0.9 ms | path compute  1.945 s | dispatch/落单    39.7 ms
+    5 pass totals: [1.999, 1.987, 1.984, 1.958, 1.996]
+    vs script speedup = 12.88x (need >= 10x)  <= 2.5s: True  >=10x: True
+------------------------------------------------------------------------------
+memory peak RSS 70.4 MB (current 67.2 MB), limit 120.0 MB -> True
+==============================================================================
+GATE: PASS ✅
+
+==============================================================================
+CHECKS: 44858 passed, 0 failed | elapsed 86.06s
+report written: /workspace/acceptance_report.json
+ACCEPTANCE: PASS ✅
+==============================================================================
+################################################################
+# 4/4 standalone hot benchmark (five-run median, both layouts)
+################################################################
+==============================================================================
+YARDNET HOT BENCHMARK  N=1600 trains x2 legs, 8 rounds, ds=22000 nodes / 74600 edges, single thread
+==============================================================================
+native core: 1.0.0-native
+script baseline median: 24.341 s (solve 24.340, refresh 0.0003)
+------------------------------------------------------------------------------
+[CONTIGUOUS DENSE] median 1.956 s (min 1.934, max 1.965)
+    split medians: refresh     0.9 ms | path compute  1.916 s | dispatch/落单    38.7 ms
+    5 pass totals: [1.964, 1.956, 1.936, 1.965, 1.934]
+    vs script speedup = 12.44x (need >= 10x)  <= 2.5s: True  >=10x: True
+------------------------------------------------------------------------------
+[STRIDED REVERSE VIEW] median 1.993 s (min 1.969, max 1.995)
+    split medians: refresh     0.9 ms | path compute  1.950 s | dispatch/落单    40.0 ms
+    5 pass totals: [1.995, 1.985, 1.993, 1.969, 1.993]
+    vs script speedup = 12.22x (need >= 10x)  <= 2.5s: True  >=10x: True
+------------------------------------------------------------------------------
+memory peak RSS 62.4 MB (current 62.6 MB), limit 120.0 MB -> True
+==============================================================================
+GATE: PASS ✅
+wrote bench_result.json
+ACCEPTANCE PIPELINE COMPLETE
+PIPELINE_EXIT=0

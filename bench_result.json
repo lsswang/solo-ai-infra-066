@@ -1,0 +1,183 @@
+{
+  "native": {
+    "dense": {
+      "native_version": "1.0.0-native",
+      "passes": [
+        {
+          "total_s": 1.963525325001683,
+          "refresh_s": 0.0008994270028779283,
+          "solve_s": 1.9226877660039463,
+          "dispatch_s": 0.039802194987714756,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.9558905529993353,
+          "refresh_s": 0.0008823850148473866,
+          "solve_s": 1.9161980349963414,
+          "dispatch_s": 0.038679522986058146,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.9357686999937869,
+          "refresh_s": 0.0008439750090474263,
+          "solve_s": 1.8967623249991448,
+          "dispatch_s": 0.03803874699951848,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.9653535990000819,
+          "refresh_s": 0.0008698900128365494,
+          "solve_s": 1.9258773959882092,
+          "dispatch_s": 0.03847308300464647,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.9338779649988282,
+          "refresh_s": 0.0008417249919148162,
+          "solve_s": 1.8940672429962433,
+          "dispatch_s": 0.038844760005304124,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        }
+      ],
+      "median_total_s": 1.9558905529993353,
+      "min_total_s": 1.9338779649988282,
+      "max_total_s": 1.9653535990000819,
+      "median_refresh_s": 0.0008698900128365494,
+      "median_solve_s": 1.9161980349963414,
+      "median_dispatch_s": 0.038679522986058146,
+      "decisions_per_pass": 1600,
+      "dispatched_per_pass": 1600
+    },
+    "strided": {
+      "native_version": "1.0.0-native",
+      "passes": [
+        {
+          "total_s": 1.9948905310011469,
+          "refresh_s": 0.0008546430035494268,
+          "solve_s": 1.9538978840137133,
+          "dispatch_s": 0.04000793998420704,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.9848315519993776,
+          "refresh_s": 0.0008866810021572746,
+          "solve_s": 1.9448594670102466,
+          "dispatch_s": 0.038951549991907086,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.992649732004793,
+          "refresh_s": 0.000869891002366785,
+          "solve_s": 1.9502321429972653,
+          "dispatch_s": 0.041411799007619265,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.9687397990055615,
+          "refresh_s": 0.0008724330109544098,
+          "solve_s": 1.9279899019966251,
+          "dispatch_s": 0.03974548300175229,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        },
+        {
+          "total_s": 1.992716909997398,
+          "refresh_s": 0.0008643089968245476,
+          "solve_s": 1.9507078159876983,
+          "dispatch_s": 0.041010675973666366,
+          "decisions": 1600,
+          "dispatched": 1600,
+          "held": 0,
+          "rejected": 0
+        }
+      ],
+      "median_total_s": 1.992649732004793,
+      "min_total_s": 1.9687397990055615,
+      "max_total_s": 1.9948905310011469,
+      "median_refresh_s": 0.000869891002366785,
+      "median_solve_s": 1.9502321429972653,
+      "median_dispatch_s": 0.04000793998420704,
+      "decisions_per_pass": 1600,
+      "dispatched_per_pass": 1600
+    },
+    "_rss_peak_mb": 62.4,
+    "_rss_current_mb": 62.6
+  },
+  "script": {
+    "engine": "pure-python-interpreter-standard",
+    "runs": [
+      {
+        "total_s": 24.34053793399653,
+        "refresh_s": 0.000318252008582931,
+        "solve_s": 24.340117609004665,
+        "dispatch_s": 0.0,
+        "decisions": 1600,
+        "dispatched": 1600,
+        "held": 0,
+        "rejected": 0
+      }
+    ],
+    "median_total_s": 24.34053793399653,
+    "median_refresh_s": 0.000318252008582931,
+    "median_solve_s": 24.340117609004665
+  },
+  "gates": {
+    "dense": {
+      "median_total_s": 1.9559,
+      "limit_s": 2.5,
+      "under_2_5s": true,
+      "script_median_s": 24.341,
+      "speedup_vs_script": 12.44,
+      "speedup_min": 10.0,
+      "ten_x": true,
+      "refresh_s": 0.0009,
+      "solve_s": 1.9162,
+      "dispatch_s": 0.0387
+    },
+    "strided": {
+      "median_total_s": 1.9926,
+      "limit_s": 2.5,
+      "under_2_5s": true,
+      "script_median_s": 24.341,
+      "speedup_vs_script": 12.22,
+      "speedup_min": 10.0,
+      "ten_x": true,
+      "refresh_s": 0.0009,
+      "solve_s": 1.9502,
+      "dispatch_s": 0.04
+    },
+    "memory": {
+      "peak_rss_mb": 62.4,
+      "limit_mb": 120.0,
+      "under_120mb": true,
+      "current_rss_mb": 62.6
+    },
+    "all_pass": true
+  }
+}
